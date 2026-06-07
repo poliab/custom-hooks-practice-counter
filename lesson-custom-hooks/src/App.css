@@ -1,0 +1,140 @@
+.container {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  color: #212529;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.flex-layout {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 300px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.badge-auto {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.badge-lock {
+  background-color: #e2e3e5;
+  color: #383d41;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.counter-value {
+  font-size: 3.5rem;
+  margin: 10px 0 20px 0;
+  color: #1a1d20;
+  font-weight: 600;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.button-group-section {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-reset,
+.btn-action {
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-reset:active,
+.btn-action:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  flex: 1;
+  background-color: #4f46e5;
+  color: #ffffff;
+  padding: 12px;
+}
+
+.btn-primary:hover {
+  background-color: #4338ca;
+}
+
+.btn-secondary {
+  flex: 1;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  padding: 12px;
+}
+
+.btn-secondary:hover {
+  background-color: #e5e7eb;
+}
+
+.btn-reset {
+  flex: 1;
+  background-color: #fee2e2;
+  color: #dc2626;
+  padding: 10px;
+  font-weight: 500;
+}
+
+.btn-reset:hover {
+  background-color: #fca5a5;
+}
+
+.btn-action {
+  flex: 2;
+  background-color: #059669;
+  color: #ffffff;
+  padding: 10px;
+  font-weight: 500;
+}
+
+.btn-action:hover {
+  background-color: #047857;
+}
