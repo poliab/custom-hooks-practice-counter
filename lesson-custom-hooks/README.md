@@ -1,73 +1,83 @@
-# React + TypeScript + Vite
+# 🧪 Лабораторія кастомних хуків React — useCounter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Цей проєкт демонструє створення та використання кастомного лічильника за допомогою React-хука **`useCounter`** в додатку на **React + TypeScript + Vite**. 
 
-Currently, two official plugins are available:
+Проєкт розроблено для практичного вивчення принципів створення кастомних хуків, керування локальним станом, роботи з ефектами (`useEffect`) та життєвим циклом компонентів React.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Функціонал хука `useCounter`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Хук [useCounter.tsx](file:///Users/polinabondarenko/lesson/custom-hooks-counter/lesson-custom-hooks/src/useCounter.tsx) надає розширені можливості для керування числовим станом, включаючи динамічне оновлення кроку лічильника та автоматичне скидання значення за інтервалом.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Сигнатура хука
+```typescript
+const { count, inc, dec, reset, changeStep } = useCounter(startValue, startStep, autoResetTime);
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Параметри (Вхідні значення)
+| Параметр | Тип | Значення за замовчуванням | Опис |
+| :--- | :--- | :--- | :--- |
+| `startValue` | `number` | `0` | Початкове значення лічильника, до якого також здійснюється скидання. |
+| `startStep` | `number` | `1` | Початковий крок зміни значення при інкременті чи декременті. |
+| `autoResetTime` | `number` | `0` | Час (у секундах), через який лічильник автоматично скидається до `startValue`. Якщо `0` — автоскидання вимкнено. |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Повернені значення та методи
+| Змінна / Функція | Тип | Опис |
+| :--- | :--- | :--- |
+| `count` | `number` | Поточне значення лічильника. |
+| `inc` | `() => void` | Функція, яка збільшує значення `count` на поточний крок (`step`). |
+| `dec` | `() => void` | Функція, яка зменшує значення `count` на поточний крок (`step`). |
+| `reset` | `() => void` | Скидає значення `count` до `startValue`, а поточний крок лічильника — до початкового `startStep`. |
+| `changeStep` | `(newStep: number) => void` | Динамічно встановлює новий крок для наступних операцій зміни значення лічильника. |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 🛠️ Структура та Демонстрація
+
+Головна сторінка [CounterPage.tsx](file:///Users/polinabondarenko/lesson/custom-hooks-counter/lesson-custom-hooks/src/CounterPage.tsx) демонструє дві різні варіації використання хука, імпортовані з [App.tsx](file:///Users/polinabondarenko/lesson/custom-hooks-counter/lesson-custom-hooks/src/App.tsx):
+
+1. **⏰ Лічильник з автоскиданням (`Counter`)**:
+   - Початкове значення: `0`
+   - Крок за замовчуванням: `1` (кнопка "Встановити крок 5" змінює крок на `5`)
+   - Автоскидання: відбувається кожні **3 секунди** (`autoResetTime = 3`)
+
+2. **🔒 Лічильник без автоскидання (`CounterWithoutAutoReset`)**:
+   - Початкове значення: `5`
+   - Крок за замовчуванням: `5` (кнопка "Встановити крок 10" змінює крок на `10`)
+   - Автоскидання: **вимкнено** (`autoResetTime = 0`)
+
+---
+
+## 💻 Інструкція із запуску
+
+Щоб запустити проєкт локально:
+
+### 1. Перейдіть до папки проєкту
+```bash
+cd lesson-custom-hooks
 ```
+
+### 2. Встановіть залежності
+```bash
+npm install
+```
+
+### 3. Запустіть локальний сервер розробки
+```bash
+npm run dev
+```
+Відкрийте у браузері посилання, яке з'явиться в терміналі (зазвичай `http://localhost:5173`).
+
+### 📦 Додаткові скрипти
+* **Збірка проєкту (Production Build):** `npm run build`
+* **Перевірка лінтером (ESLint):** `npm run lint`
+* **Попередній перегляд збірки:** `npm run preview`
+
+---
+
+## 🏗️ Стек технологій
+* **React 19**
+* **TypeScript**
+* **Vite**
+* **CSS** (стилі оформлені у файлі [App.css](file:///Users/polinabondarenko/lesson/custom-hooks-counter/lesson-custom-hooks/src/App.css))
